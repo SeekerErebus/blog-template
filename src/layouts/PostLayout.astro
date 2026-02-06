@@ -1,0 +1,59 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  author: string;
+  tags: string[];
+  heroImage?: string;
+}
+
+const { title, description, date, author, tags, heroImage } = Astro.props;
+const formattedDate = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={`${title} — Byte-Sized`} description={description} image={heroImage}>
+  <article class="mx-auto max-w-3xl px-6 py-12">
+    <header class="mb-10">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-accent-700 transition-colors mb-6"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
+          <path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z" clip-rule="evenodd"/>
+        </svg>
+        Back to all posts
+      </a>
+      <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{title}</h1>
+      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
+        <span>By {author}</span>
+        <span aria-hidden="true">&middot;</span>
+        <time datetime={date.toISOString()}>{formattedDate}</time>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <a
+            href={`/tags/${tag}/`}
+            class="rounded-full bg-accent-50 px-3 py-0.5 text-xs font-medium text-accent-700 hover:bg-accent-100 transition-colors"
+          >
+            {tag}
+          </a>
+        ))}
+      </div>
+    </header>
+    {heroImage && (
+      <div class="mb-10 overflow-hidden rounded-lg bg-slate-100">
+        <img src={heroImage} alt="" class="w-full object-cover" />
+      </div>
+    )}
+    <div class="prose prose-slate prose-lg max-w-none font-serif leading-relaxed">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
