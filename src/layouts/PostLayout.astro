@@ -18,42 +18,117 @@ const formattedDate = date.toLocaleDateString('en-US', {
 });
 ---
 
-<BaseLayout title={`${title} — Byte-Sized`} description={description} image={heroImage}>
-  <article class="mx-auto max-w-3xl px-6 py-12">
-    <header class="mb-10">
+<BaseLayout title={`${title} -- Byte-Sized`} description={description} image={heroImage}>
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress" class="reading-progress" style="width: 0%"></div>
+
+  <article class="mx-auto max-w-3xl px-6 py-14">
+    <header class="mb-12 animate-fade-in">
       <a
         href="/"
-        class="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-accent-700 transition-colors mb-6"
+        class="back-link inline-flex items-center gap-1.5 text-sm font-medium text-ink-400 hover:text-verdigris-700 transition-colors duration-200 mb-8"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
           <path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z" clip-rule="evenodd"/>
         </svg>
-        Back to all posts
+        All posts
       </a>
-      <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{title}</h1>
-      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
-        <span>By {author}</span>
-        <span aria-hidden="true">&middot;</span>
+
+      <!-- Title -->
+      <h1 class="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl lg:text-[2.5rem] leading-[1.15] font-serif">
+        {title}
+      </h1>
+
+      <!-- Description as subtitle -->
+      <p class="mt-4 text-lg text-ink-500 leading-relaxed font-serif italic">
+        {description}
+      </p>
+
+      <!-- Meta line -->
+      <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-400">
+        <div class="flex items-center gap-2">
+          <!-- Author avatar placeholder -->
+          <div class="h-7 w-7 rounded-full bg-verdigris-100 flex items-center justify-center text-xs font-semibold text-verdigris-700">
+            {author.charAt(0)}
+          </div>
+          <span class="font-medium text-ink-600">{author}</span>
+        </div>
+        <span class="text-ink-300">&middot;</span>
         <time datetime={date.toISOString()}>{formattedDate}</time>
       </div>
-      <div class="mt-4 flex flex-wrap gap-2">
+
+      <!-- Tags -->
+      <div class="mt-5 flex flex-wrap gap-2">
         {tags.map((tag) => (
           <a
             href={`/tags/${tag}/`}
-            class="rounded-full bg-accent-50 px-3 py-0.5 text-xs font-medium text-accent-700 hover:bg-accent-100 transition-colors"
+            class="tag-pill rounded-md bg-verdigris-50 border border-verdigris-200/50 px-2.5 py-0.5 text-xs font-medium text-verdigris-700 hover:bg-verdigris-100 hover:border-verdigris-300 relative z-10"
           >
             {tag}
           </a>
         ))}
       </div>
+
+      <!-- Decorative separator -->
+      <div class="mt-10 flex items-center gap-3">
+        <div class="h-px flex-1 bg-ink-200/60"></div>
+        <div class="flex gap-1.5">
+          <div class="h-1.5 w-1.5 rounded-full bg-verdigris-400"></div>
+          <div class="h-1.5 w-1.5 rounded-full bg-verdigris-300"></div>
+          <div class="h-1.5 w-1.5 rounded-full bg-verdigris-200"></div>
+        </div>
+        <div class="h-px flex-1 bg-ink-200/60"></div>
+      </div>
     </header>
+
     {heroImage && (
-      <div class="mb-10 overflow-hidden rounded-lg bg-slate-100">
+      <div class="mb-12 overflow-hidden rounded-xl border border-ink-200/40 shadow-sm animate-fade-in">
         <img src={heroImage} alt="" class="w-full object-cover" />
       </div>
     )}
-    <div class="prose prose-slate prose-lg max-w-none font-serif leading-relaxed">
+
+    <div class="prose prose-lg max-w-none font-serif leading-[1.8] animate-fade-in-up stagger-2">
       <slot />
     </div>
+
+    <!-- Post footer -->
+    <div class="mt-16 pt-8 border-t border-ink-200/60">
+      <div class="flex items-center justify-between">
+        <a
+          href="/"
+          class="back-link inline-flex items-center gap-1.5 text-sm font-medium text-ink-400 hover:text-verdigris-700 transition-colors duration-200"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
+            <path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z" clip-rule="evenodd"/>
+          </svg>
+          Back to all posts
+        </a>
+        <div class="flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <a
+              href={`/tags/${tag}/`}
+              class="tag-pill rounded-md bg-verdigris-50 border border-verdigris-200/50 px-2.5 py-0.5 text-xs font-medium text-verdigris-700 hover:bg-verdigris-100 hover:border-verdigris-300"
+            >
+              {tag}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
   </article>
+
+  <script>
+    // Reading progress bar
+    const progressBar = document.getElementById('reading-progress');
+    if (progressBar) {
+      function updateProgress() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = `${Math.min(progress, 100)}%`;
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    }
+  </script>
 </BaseLayout>

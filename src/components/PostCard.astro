@@ -5,34 +5,64 @@ interface Props {
   description: string;
   tags: string[];
   slug: string;
+  index?: number;
 }
 
-const { title, date, description, tags, slug } = Astro.props;
+const { title, date, description, tags, slug, index = 0 } = Astro.props;
 const formattedDate = date.toLocaleDateString('en-US', {
   year: 'numeric',
-  month: 'long',
+  month: 'short',
   day: 'numeric',
 });
+
+// Estimate reading time (rough: 200 words per minute, estimate from description length)
+const wordEstimate = description.split(' ').length * 8; // rough article estimate
+const readingTime = Math.max(3, Math.ceil(wordEstimate / 200));
 ---
 
-<article class="group">
-  <a href={`/blog/${slug}/`} class="block">
-    <h2 class="text-xl font-semibold text-slate-900 group-hover:text-accent-700 transition-colors">
-      {title}
-    </h2>
-  </a>
-  <time datetime={date.toISOString()} class="mt-1 block text-sm text-slate-500">
-    {formattedDate}
-  </time>
-  <p class="mt-2 text-slate-600 leading-relaxed">{description}</p>
-  <div class="mt-3 flex flex-wrap gap-2">
-    {tags.map((tag) => (
-      <a
-        href={`/tags/${tag}/`}
-        class="rounded-full bg-accent-50 px-3 py-0.5 text-xs font-medium text-accent-700 hover:bg-accent-100 transition-colors"
-      >
-        {tag}
+<article class={`post-card group relative rounded-xl border border-ink-200/50 bg-white/70 backdrop-blur-sm p-6 animate-fade-in-up stagger-${index + 1}`}>
+  <!-- Accent bar on left -->
+  <div class="accent-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-8 rounded-r-full bg-verdigris-400"></div>
+
+  <div class="flex items-start justify-between gap-4">
+    <div class="flex-1 min-w-0">
+      <a href={`/blog/${slug}/`} class="block">
+        <h2 class="text-lg font-semibold text-ink-900 group-hover:text-verdigris-700 transition-colors duration-200 leading-snug tracking-tight">
+          {title}
+        </h2>
       </a>
-    ))}
+      <p class="mt-2 text-ink-600 text-[0.9rem] leading-relaxed line-clamp-2">{description}</p>
+    </div>
   </div>
+
+  <div class="mt-4 flex flex-wrap items-center gap-3">
+    <div class="flex items-center gap-2 text-xs text-ink-400">
+      <time datetime={date.toISOString()} class="font-medium">
+        {formattedDate}
+      </time>
+      <span class="text-ink-300">&middot;</span>
+      <span>{readingTime} min read</span>
+    </div>
+    <div class="flex flex-wrap gap-1.5 ml-auto">
+      {tags.map((tag) => (
+        <a
+          href={`/tags/${tag}/`}
+          class="tag-pill rounded-md bg-verdigris-50 border border-verdigris-200/50 px-2 py-0.5 text-xs font-medium text-verdigris-700 hover:bg-verdigris-100 hover:border-verdigris-300"
+        >
+          {tag}
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Full card link overlay for better UX -->
+  <a href={`/blog/${slug}/`} class="absolute inset-0 rounded-xl" aria-hidden="true"></a>
 </article>
+
+<style>
+  /* Ensure tag links are above the overlay */
+  .tag-pill {
+    position: relative;
+    z-index: 1;
+  }
+</style>

@@ -2,50 +2,290 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-accent-50: #f0fdfa;
-  --color-accent-100: #ccfbf1;
-  --color-accent-200: #99f6e4;
-  --color-accent-300: #5eead4;
-  --color-accent-400: #2dd4bf;
-  --color-accent-500: #14b8a6;
-  --color-accent-600: #0d9488;
-  --color-accent-700: #0f766e;
-  --color-accent-800: #115e59;
-  --color-accent-900: #134e4a;
+  --color-cream: #faf8f5;
+  --color-cream-dark: #f2efe9;
+  --color-ink-950: #1a1a2e;
+  --color-ink-900: #22223b;
+  --color-ink-800: #2d2d44;
+  --color-ink-700: #4a4a68;
+  --color-ink-600: #5c5c7a;
+  --color-ink-500: #7a7a96;
+  --color-ink-400: #9e9eb5;
+  --color-ink-300: #c2c2d6;
+  --color-ink-200: #dcdce8;
+  --color-ink-100: #ededf4;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+  --color-verdigris-50: #f0faf8;
+  --color-verdigris-100: #d6f0eb;
+  --color-verdigris-200: #ade0d7;
+  --color-verdigris-300: #7acabd;
+  --color-verdigris-400: #4eb3a3;
+  --color-verdigris-500: #33998a;
+  --color-verdigris-600: #277a6e;
+  --color-verdigris-700: #22635a;
+  --color-verdigris-800: #1e504a;
+  --color-verdigris-900: #1a413d;
+
+  --color-amber-warm: #d4a053;
+  --color-amber-warm-light: #f5e6cc;
+
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Code block styling */
+/* =============================================
+   Base & Background
+   ============================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(circle, var(--color-ink-200) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+}
+
+/* =============================================
+   Staggered fade-in animation for elements
+   ============================================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes progressGrow {
+  from { width: 0%; }
+  to { width: var(--progress, 0%); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.4s ease-out both;
+}
+
+/* Stagger delays for post cards */
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 80ms; }
+.stagger-3 { animation-delay: 160ms; }
+.stagger-4 { animation-delay: 240ms; }
+.stagger-5 { animation-delay: 320ms; }
+.stagger-6 { animation-delay: 400ms; }
+.stagger-7 { animation-delay: 480ms; }
+.stagger-8 { animation-delay: 560ms; }
+
+/* =============================================
+   Reading Progress Bar (post pages)
+   ============================================= */
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-verdigris-500), var(--color-verdigris-300));
+  z-index: 100;
+  transition: width 0.1s linear;
+}
+
+/* =============================================
+   Code Block Styling
+   ============================================= */
+
 pre {
-  border-radius: 0.5rem;
-  border: 1px solid var(--color-slate-200);
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-ink-200);
+  background-color: var(--color-ink-950) !important;
+  box-shadow: 0 2px 8px rgba(26, 26, 46, 0.08);
 }
 
 pre code {
-  font-size: 0.875rem;
-  line-height: 1.7;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.75;
 }
 
 /* Inline code */
 :not(pre) > code {
-  background-color: var(--color-slate-100);
-  padding: 0.125rem 0.375rem;
-  border-radius: 0.25rem;
-  font-size: 0.875em;
-  color: var(--color-accent-800);
+  background-color: var(--color-verdigris-50);
+  border: 1px solid var(--color-verdigris-200);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.85em;
+  font-family: var(--font-mono);
+  color: var(--color-verdigris-800);
 }
 
-/* Prose link styling */
+/* =============================================
+   Prose Overrides (Article Content)
+   ============================================= */
+
+.prose {
+  --tw-prose-body: var(--color-ink-800);
+  --tw-prose-headings: var(--color-ink-950);
+  --tw-prose-links: var(--color-verdigris-700);
+  --tw-prose-bold: var(--color-ink-900);
+  --tw-prose-counters: var(--color-ink-500);
+  --tw-prose-bullets: var(--color-verdigris-400);
+  --tw-prose-quotes: var(--color-ink-700);
+  --tw-prose-quote-borders: var(--color-verdigris-400);
+  --tw-prose-code: var(--color-verdigris-800);
+  --tw-prose-hr: var(--color-ink-200);
+}
+
 .prose a {
-  color: var(--color-accent-700);
+  color: var(--color-verdigris-700);
   text-decoration: underline;
-  text-decoration-color: var(--color-accent-300);
-  text-underline-offset: 2px;
-  transition: text-decoration-color 0.15s;
+  text-decoration-color: var(--color-verdigris-300);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
 }
 
 .prose a:hover {
-  text-decoration-color: var(--color-accent-700);
+  color: var(--color-verdigris-600);
+  text-decoration-color: var(--color-verdigris-600);
+}
+
+.prose blockquote {
+  border-left-width: 3px;
+  border-left-color: var(--color-verdigris-400);
+  background: linear-gradient(135deg, var(--color-verdigris-50), transparent);
+  padding: 1rem 1.25rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: italic;
+}
+
+.prose h2 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 2.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--color-ink-100);
+}
+
+.prose h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.prose hr {
+  border-top: none;
+  border-bottom: 1px dashed var(--color-ink-200);
+  margin: 3em 0;
+}
+
+.prose strong {
+  font-weight: 650;
+}
+
+/* =============================================
+   Post Card Hover Effect
+   ============================================= */
+
+.post-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26, 26, 46, 0.08);
+}
+
+.post-card .accent-bar {
+  transition: height 0.3s ease;
+}
+
+.post-card:hover .accent-bar {
+  height: 100%;
+}
+
+/* =============================================
+   Tag Pills
+   ============================================= */
+
+.tag-pill {
+  transition: all 0.2s ease;
+}
+
+.tag-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(51, 153, 138, 0.15);
+}
+
+/* =============================================
+   Back Link Arrow Animation
+   ============================================= */
+
+.back-link svg {
+  transition: transform 0.2s ease;
+}
+
+.back-link:hover svg {
+  transform: translateX(-3px);
+}
+
+/* =============================================
+   Custom Selection
+   ============================================= */
+
+::selection {
+  background-color: var(--color-verdigris-200);
+  color: var(--color-ink-950);
+}
+
+/* =============================================
+   Scrollbar Styling
+   ============================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-400);
 }

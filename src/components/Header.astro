@@ -2,40 +2,61 @@
 const pathname = Astro.url.pathname;
 ---
 
-<header class="border-b border-slate-200 bg-white">
+<header class="border-b border-ink-200/60 bg-cream/80 backdrop-blur-md sticky top-0 z-50">
   <nav class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
-    <a href="/" class="flex items-center gap-2 text-xl font-bold text-slate-900 hover:text-accent-700 transition-colors">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="h-8 w-8">
-        <rect width="32" height="32" rx="6" fill="#0d9488"/>
-        <text x="16" y="23" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">B</text>
-      </svg>
-      Byte-Sized
+    <a href="/" class="group flex items-center gap-2.5 transition-colors">
+      <div class="relative">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" class="h-9 w-9">
+          <rect width="36" height="36" rx="8" fill="var(--color-verdigris-600)" class="transition-all duration-300 group-hover:fill-[var(--color-verdigris-500)]"/>
+          <rect x="1" y="1" width="34" height="34" rx="7" fill="none" stroke="var(--color-verdigris-400)" stroke-width="0.5" opacity="0.5"/>
+          <text x="18" y="25" font-family="Newsreader, Georgia, serif" font-size="22" font-weight="600" fill="white" text-anchor="middle" font-style="italic">B</text>
+        </svg>
+      </div>
+      <span class="text-xl font-semibold tracking-tight text-ink-900 font-serif group-hover:text-verdigris-700 transition-colors duration-200">
+        Byte-Sized
+      </span>
     </a>
-    <div class="flex items-center gap-6 text-sm font-medium">
+    <div class="flex items-center gap-1">
       <a
         href="/"
         class:list={[
-          'transition-colors hover:text-accent-700',
-          pathname === '/' ? 'text-accent-700' : 'text-slate-600',
+          'rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200',
+          pathname === '/'
+            ? 'bg-verdigris-50 text-verdigris-700'
+            : 'text-ink-600 hover:text-ink-900 hover:bg-ink-100/50',
         ]}
       >
         Blog
       </a>
       <a
+        href="/tags/"
+        class:list={[
+          'rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200',
+          pathname.startsWith('/tags')
+            ? 'bg-verdigris-50 text-verdigris-700'
+            : 'text-ink-600 hover:text-ink-900 hover:bg-ink-100/50',
+        ]}
+      >
+        Topics
+      </a>
+      <a
         href="/about"
         class:list={[
-          'transition-colors hover:text-accent-700',
-          pathname === '/about' ? 'text-accent-700' : 'text-slate-600',
+          'rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200',
+          pathname === '/about'
+            ? 'bg-verdigris-50 text-verdigris-700'
+            : 'text-ink-600 hover:text-ink-900 hover:bg-ink-100/50',
         ]}
       >
         About
       </a>
+      <div class="ml-2 h-5 w-px bg-ink-200"></div>
       <a
         href="/rss.xml"
-        class="text-slate-600 transition-colors hover:text-accent-700"
+        class="ml-2 rounded-lg p-2 text-ink-400 transition-all duration-200 hover:text-verdigris-600 hover:bg-verdigris-50"
         title="RSS Feed"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4">
           <path d="M3.75 3a.75.75 0 0 0-.75.75v.5c0 9.663 7.837 17.5 17.5 17.5h.5a.75.75 0 0 0 0-1.5h-.5A16 16 0 0 1 4.5 4.25v-.5A.75.75 0 0 0 3.75 3Zm0 5a.75.75 0 0 0-.75.75v.5c0 6.904 5.596 12.5 12.5 12.5h.5a.75.75 0 0 0 0-1.5h-.5A11 11 0 0 1 4.5 9.25v-.5A.75.75 0 0 0 3.75 8ZM6 18.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>
         </svg>
       </a>

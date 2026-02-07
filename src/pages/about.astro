@@ -3,14 +3,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="About — Byte-Sized"
+  title="About -- Byte-Sized"
   description="About Byte-Sized, a tech blog focused on practical software development articles."
 >
-  <div class="mx-auto max-w-3xl px-6 py-12">
-    <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">About</h1>
-    <div class="prose prose-slate prose-lg mt-8 max-w-none font-serif">
+  <div class="mx-auto max-w-3xl px-6 py-14">
+    <div class="animate-fade-in">
+      <h1 class="text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl font-serif">About</h1>
+
+      <!-- Decorative separator -->
+      <div class="mt-6 flex items-center gap-3">
+        <div class="h-px flex-1 bg-gradient-to-r from-verdigris-400 via-verdigris-200 to-transparent"></div>
+      </div>
+    </div>
+
+    <div class="prose prose-lg mt-10 max-w-none font-serif leading-[1.8] animate-fade-in-up stagger-2">
       <p>
-        <strong>Byte-Sized</strong> is a blog about building better software — one small, practical
+        <strong>Byte-Sized</strong> is a blog about building better software -- one small, practical
         idea at a time.
       </p>
       <p>
@@ -21,11 +29,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
       <h2>What we write about</h2>
       <ul>
-        <li><strong>Web development</strong> — HTML, CSS, JavaScript, and the frameworks that tie them together</li>
-        <li><strong>Systems programming</strong> — Rust, Go, and the art of building reliable software</li>
-        <li><strong>Databases</strong> — from SQLite to Postgres, with a focus on practical patterns</li>
-        <li><strong>Developer tools</strong> — the editors, CLIs, and workflows that make us faster</li>
-        <li><strong>Software design</strong> — architecture decisions, trade-offs, and lessons learned</li>
+        <li><strong>Web development</strong> -- HTML, CSS, JavaScript, and the frameworks that tie them together</li>
+        <li><strong>Systems programming</strong> -- Rust, Go, and the art of building reliable software</li>
+        <li><strong>Databases</strong> -- from SQLite to Postgres, with a focus on practical patterns</li>
+        <li><strong>Developer tools</strong> -- the editors, CLIs, and workflows that make us faster</li>
+        <li><strong>Software design</strong> -- architecture decisions, trade-offs, and lessons learned</li>
       </ul>
       <h2>Who's behind this?</h2>
       <p>
