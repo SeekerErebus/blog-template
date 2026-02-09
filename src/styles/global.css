@@ -44,10 +44,19 @@ html {
 
 body {
   background-color: var(--color-cream);
+}
+
+/* Dot pattern via pseudo-element instead of background-attachment: fixed
+   (fixed backgrounds force full-page repaint on scroll, hurting perf) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background-image:
     radial-gradient(circle, var(--color-ink-200) 0.5px, transparent 0.5px);
   background-size: 24px 24px;
-  background-attachment: fixed;
+  pointer-events: none;
 }
 
 /* =============================================

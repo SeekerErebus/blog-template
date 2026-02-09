@@ -22,9 +22,9 @@ const allTags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
           <h1 class="text-4xl font-bold tracking-tight text-ink-950 sm:text-5xl font-serif leading-[1.1]">
             Byte-Sized
           </h1>
-          <p class="mt-3 text-lg text-ink-500 leading-relaxed max-w-lg">
+          <p class="mt-3 text-lg text-ink-600 leading-relaxed max-w-lg">
             Short, practical articles about building better software --
-            <span class="text-ink-600 font-medium">one idea at a time.</span>
+            <span class="text-ink-700 font-medium">one idea at a time.</span>
           </p>
         </div>
       </div>
@@ -32,7 +32,7 @@ const allTags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
       <!-- Decorative line -->
       <div class="mt-8 flex items-center gap-4">
         <div class="h-px flex-1 bg-gradient-to-r from-verdigris-400 via-verdigris-200 to-transparent"></div>
-        <span class="text-xs font-medium tracking-widest text-ink-400 uppercase">Latest</span>
+        <span class="text-xs font-medium tracking-widest text-ink-600 uppercase">Latest</span>
         <div class="h-px w-12 bg-ink-200"></div>
       </div>
     </section>
@@ -44,7 +44,7 @@ const allTags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
         {allTags.map((tag) => (
           <a
             href={`/tags/${tag}/`}
-            class="tag-pill rounded-md border border-ink-200/60 bg-white/50 px-3 py-1 text-sm font-medium text-ink-500 hover:border-verdigris-300 hover:bg-verdigris-50 hover:text-verdigris-700 backdrop-blur-sm"
+            class="tag-pill rounded-md border border-ink-200/60 bg-white/50 px-3 py-1 text-sm font-medium text-ink-600 hover:border-verdigris-300 hover:bg-verdigris-50 hover:text-verdigris-700 backdrop-blur-sm"
           >
             {tag}
           </a>

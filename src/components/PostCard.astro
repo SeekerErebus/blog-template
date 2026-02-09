@@ -36,7 +36,7 @@ const readingTime = Math.max(3, Math.ceil(wordEstimate / 200));
   </div>
 
   <div class="mt-4 flex flex-wrap items-center gap-3">
-    <div class="flex items-center gap-2 text-xs text-ink-400">
+    <div class="flex items-center gap-2 text-xs text-ink-500">
       <time datetime={date.toISOString()} class="font-medium">
         {formattedDate}
       </time>
@@ -47,7 +47,7 @@ const readingTime = Math.max(3, Math.ceil(wordEstimate / 200));
       {tags.map((tag) => (
         <a
           href={`/tags/${tag}/`}
-          class="tag-pill rounded-md bg-verdigris-50 border border-verdigris-200/50 px-2 py-0.5 text-xs font-medium text-verdigris-700 hover:bg-verdigris-100 hover:border-verdigris-300"
+          class="tag-pill rounded-md bg-verdigris-50 border border-verdigris-200/50 px-2.5 py-1 text-xs font-medium text-verdigris-700 hover:bg-verdigris-100 hover:border-verdigris-300"
         >
           {tag}
         </a>
@@ -56,7 +56,7 @@ const readingTime = Math.max(3, Math.ceil(wordEstimate / 200));
   </div>
 
   <!-- Full card link overlay for better UX -->
-  <a href={`/blog/${slug}/`} class="absolute inset-0 rounded-xl" aria-hidden="true"></a>
+  <a href={`/blog/${slug}/`} class="absolute inset-0 rounded-xl" aria-hidden="true" tabindex="-1"></a>
 </article>
 
 <style>

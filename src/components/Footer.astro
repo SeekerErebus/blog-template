@@ -7,12 +7,15 @@ const year = new Date().getFullYear();
   <div class="mx-auto max-w-3xl px-6 pt-12 pb-8">
     <div class="rounded-xl border border-ink-200/60 bg-white/60 p-8 text-center backdrop-blur-sm">
       <p class="font-serif text-lg font-medium text-ink-900">Stay in the loop</p>
-      <p class="mt-2 text-sm text-ink-500 max-w-md mx-auto">
+      <p class="mt-2 text-sm text-ink-600 max-w-md mx-auto">
         Get new articles delivered straight to your inbox. No spam, no fluff -- just practical dev insights.
       </p>
       <form class="mt-5 flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <label for="newsletter-email" class="sr-only">Email address</label>
         <input
+          id="newsletter-email"
           type="email"
+          autocomplete="email"
           placeholder="developer@example.com"
           class="flex-1 rounded-lg border border-ink-200 bg-white px-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-verdigris-400 focus:outline-none focus:ring-2 focus:ring-verdigris-100 transition-all"
         />
@@ -28,7 +31,7 @@ const year = new Date().getFullYear();
 
   <!-- Bottom Bar -->
   <div class="mx-auto max-w-3xl px-6 pb-8">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-400">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-600">
       <p class="flex items-center gap-1.5">
         <span>&copy; {year} Byte-Sized</span>
         <span class="text-ink-300">&middot;</span>
@@ -36,9 +39,9 @@ const year = new Date().getFullYear();
       </p>
       <p class="flex items-center gap-1.5">
         Built with
-        <a href="https://astro.build" class="text-ink-500 hover:text-verdigris-600 transition-colors duration-200">Astro</a>
+        <a href="https://astro.build" class="text-ink-600 hover:text-verdigris-600 transition-colors duration-200">Astro</a>
         <span class="text-ink-300">&middot;</span>
-        <a href="/rss.xml" class="text-ink-500 hover:text-verdigris-600 transition-colors duration-200">RSS</a>
+        <a href="/rss.xml" class="text-ink-600 hover:text-verdigris-600 transition-colors duration-200">RSS</a>
       </p>
     </div>
   </div>
